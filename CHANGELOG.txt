@@ -1,0 +1,74 @@
+Privacy & Safety Auditor (Android)
+
+Install
+1. Download the .apk file to your phone (or the .zip and open it to get the .apk).
+2. If the file ends in .bin, rename it to end in .apk.
+3. Tap it. If asked, allow "Install unknown apps" for your browser or Files app.
+4. Open "Privacy Auditor".
+
+Phase 1 (Dec 17)
+- Home screen with one-tap Full Safe Audit.
+- "What this tool does" card for all 7 tools.
+- Demo mode: try every tool with pretend data (always labelled).
+- Results saved only on the phone. "Save as my trusted scan" so later scans show what changed.
+- Save a report as PDF, web page, spreadsheet (CSV) or data (JSON).
+- No permissions, no internet. Real checks start in phase 2.
+
+Phase 2 (Dec 17) - real checks
+- Phone and App Check: Android and security update age, screen lock,
+  encryption, hardware key storage, signs of rooting, bootloader lock,
+  developer options and USB/wireless debugging, Bluetooth devices you paired,
+  apps that can read your screen or notifications, apps not from an app store,
+  and which apps can use camera, mic, location and texts.
+- Is This Wi-Fi Safe?: your Wi-Fi's lock type, router and DNS details,
+  Private DNS, VPN or proxy, added security certificates, sign-in pages,
+  nearby Wi-Fi copies of your network, and apps using unusual amounts of data.
+- "Check a website's lock": the only time the app goes online, and only when you tap Check.
+- Permissions are asked only when you open a tool. Location is needed by Android
+  to see Wi-Fi names. The app never reads or keeps your location.
+- Data use needs "Usage access" (a button takes you there).
+
+Phase 3 (Dec 17) - Tracker Radar
+- Listens for 10 seconds and sorts what's broadcasting nearby: AirTags and other
+  Find My trackers, Google Find Hub trackers (Chipolo, Pebblebee, Eufy...),
+  Samsung SmartTags, Tiles, shop beacons, phones and headphones.
+- Says whether a tracker reports being away from its owner, and roughly how close it is.
+- Seen-again check: flags a tracker heard in 3+ separate moments over 20+ minutes.
+  Saves only the time and signal strength, never where you were. Kept 3 days.
+- Live radar screen: every gadget, its raw signal, and "List its services"
+  (connects for a moment, reads nothing else, changes nothing).
+- Follow-me mode: listens every minute, even with the screen off, and warns you
+  if a tracker keeps showing up. Shows a notification with Stop. Ends after 8 hours.
+- Needs "Nearby devices" permission (Android 12+) or Location (older phones).
+
+Phase 4 (Dec 17) - Home Network Map
+- Asks you to confirm the Wi-Fi is your own (or one you may test) before it
+  checks anything. Nothing on the network is touched until you say yes. You can
+  stop checking a network any time from the tool's screen.
+- Lists the devices on your network: router, TVs, printers, speakers, cameras,
+  smart plugs. Names come from what each device announces about itself.
+- Flags devices it can't name, and whether your router lets gadgets open
+  doors to the internet by themselves (UPnP).
+- Open-door check (only from the tool's screen, never in the full audit): knocks
+  once on 15 common doors per device, never tries a password, then gives a
+  0-100 risk score and a fix list, worst first.
+- Only talks to private home addresses in your phone's own network.
+
+Phase 5 (Dec 17) - Tag and Card Reader, Room Sweep
+- Tag reader: hold a tag, sticker or card to the back of the phone. Shows its
+  type, ID, memory, whether it's locked, and what's on it (link, text, Wi-Fi
+  joining card, app opener, contact card). Flags risky links (shortened, not
+  secure, bare number address, look-alike letters, call or text links).
+  Never writes to tags and never opens links.
+- Card type: asks a contactless card one question, "which payment apps do you
+  have?", and shows the network (Visa, Mastercard...). Never reads the card
+  number, expiry, name, PIN or security code, and can't pay.
+- Room sweep: live magnet meter with a "Set normal here" button, lens finder
+  with the flashlight, infrared tips using your selfie camera, live phone
+  signal, and a live sound view that flags steady high-pitched tones
+  (17.5-20.5 kHz). Sound is analysed in memory and never recorded or saved.
+- Tag reads and live sweep readings show on screen only; they aren't saved
+  to history yet.
+
+Build: sh source/build.sh (tools listed at the top of the script).
+Not yet tested on a real phone.
